@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+
+  --color-brand-sage: #8BA888;
+  --color-brand-slate: #5D7A7C;
+  --color-brand-cream: #F9F7F2;
+  --color-brand-coral: #E6A498;
+  --color-brand-gold: #D4AF37;
+
+  --background: #FDFBFA;
+  --foreground: #2D3436;
+}
+
+@layer base {
+  :root {
+    --background: #FDFCF9;
+    --foreground: #3A4446;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    color: #1A202C;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  }
+
+  .premium-shadow {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 15px -3px rgba(0, 0, 0, 0.03);
+  }
+
+  .nav-link {
+    @apply transition-all duration-300 hover:text-brand-sage relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-brand-sage transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .btn-primary {
+    @apply bg-brand-sage text-white px-8 py-3 rounded-full font-medium transition-all hover:brightness-105 hover:shadow-lg active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply border border-brand-slate text-brand-slate px-8 py-3 rounded-full font-medium transition-all hover:bg-brand-slate hover:text-white active:scale-95;
+  }
+}
